@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 440">
+<defs><clipPath id="window"><path d="M0 440V270a270 270 0 0 1 540 0v170Z"/></clipPath>
+<pattern id="cabin" width="23" height="21" patternUnits="userSpaceOnUse"><rect width="17" height="19" rx="3" fill="#102f49"/></pattern></defs>
+<g clip-path="url(#window)"><path fill="#ace5e6" d="M0 0h540v440H0z"/>
+<circle cx="337" cy="170" r="95" fill="#ffb451"/>
+<path fill="#4aadb1" d="M0 255 92 217l108 27 80-18 83 21 112-48 65 25v216H0z"/>
+<path fill="#00777a" d="M0 265h540v175H0Z"/><path fill="#102f49" d="m363 276 64-29 113-11v42z"/>
+<path fill="#fcfcf6" d="m440 247 8-88h25l9 84Z"/><path fill="#e54d32" d="m445 193 30-7 2 19-34 7zm-6-33v-7h42v7zm4-29 17-17 18 17z"/>
+<path fill="#102f49" d="M447 131h26v23h-26z"/><path fill="#ffdb85" d="M451 135h18v14h-18z"/>
+<path stroke="#102f49" stroke-width="4" fill="none" d="M105 105q19-7 32 11 11-21 29-20m-2 42q12-5 24 6 6-14 20-13M255 248v-67"/>
+<path fill="#e54d32" d="M257 182v19l-37-8zm-82 96-12-47h43l9 47z"/>
+<path fill="#fcfcf6" d="M87 317v-46h124v-35h91l19 35h36v46z"/>
+<path fill="url(#cabin)" d="M109 276h230v18H109zm120-30h67v15h-67z"/>
+<path fill="#102f49" d="m52 309 236 2 110-16-46 60H85z"/>
+<path fill="#e54d32" d="M77 342h285l-10 13H85z"/>
+<circle cx="348" cy="317" r="8" fill="#fcfcf6"/>
+<path d="M3 349h90m-64 17h120m96-8h154m-272 29h145m106-13h112m-95-41h87M36 411h89m176-5h85" fill="none" stroke="#ace5e6" stroke-width="5" stroke-linecap="round"/>
+</g></svg>

@@ -29,8 +29,9 @@ const editions = [
     ],
     options: ["Morning ferry", "Evening ferry"],
     availability: ["8 seats left", "1 seat left"],
-    bikes: "Each sailing allows up to 2 bicycles. No reservation is required.",
-    oneBike: "Each sailing allows up to 1 bicycle. No reservation is required.",
+    bikes: "Each sailing allows up to 1 bicycle. Advance reservation is required.",
+    multipleBikes: "Each sailing allows up to 2 bicycles. Advance reservation is required.",
+    lock: "Bring your own lock.",
     invalidSailing: "Sailing details are unavailable. Choose a sailing to try again.",
     notFound: "We couldn’t find the requested page or file.",
     serverError: "We couldn’t load the requested page or file. Please try again.",
@@ -54,8 +55,9 @@ const editions = [
     ],
     options: ["Morgonfärjan", "Kvällsfärjan"],
     availability: ["8 platser kvar", "1 plats kvar"],
-    bikes: "Högst 2 cyklar får tas med per avgång. Ingen bokning krävs.",
-    oneBike: "Högst 1 cykel får tas med per avgång. Ingen bokning krävs.",
+    bikes: "Högst 1 cykel får tas med per avgång. Förbokning krävs.",
+    multipleBikes: "Högst 2 cyklar får tas med per avgång. Förbokning krävs.",
+    lock: "Ta med eget cykellås.",
     invalidSailing: "Det går inte att visa information om avgången. Välj en avgång för att försöka igen.",
     notFound: "Vi kunde inte hitta sidan eller filen du sökte.",
     serverError: "Det gick inte att läsa in sidan eller filen. Försök igen.",
@@ -79,8 +81,9 @@ const editions = [
     ],
     options: ["朝の便", "夜の便"],
     availability: ["残り8席", "残り1席"],
-    bikes: "各便に自転車を2台まで持ち込めます。予約は不要です。",
-    oneBike: "各便に自転車を1台まで持ち込めます。予約は不要です。",
+    bikes: "各便に自転車を1台まで持ち込めます。事前予約が必要です。",
+    multipleBikes: "各便に自転車を2台まで持ち込めます。事前予約が必要です。",
+    lock: "自転車用の鍵はご持参ください。",
     invalidSailing: "運航情報を表示できません。便を選び直してください。",
     notFound: "お探しのページまたはファイルが見つかりませんでした。",
     serverError: "ページまたはファイルを読み込めませんでした。もう一度お試しください。",
@@ -88,7 +91,7 @@ const editions = [
 ];
 
 const instants = ["2027-03-28T15:30:00Z", "2027-03-28T22:30:00Z"];
-const ids = ["intro", "timetable", "duration", "trip", "when", "price", "availability", "bikes", "boarding"];
+const ids = ["intro", "timetable", "duration", "trip", "when", "price", "availability", "bikes", "lock", "boarding"];
 
 async function get(path, { headers } = {}) {
   // Carry actual HTTP requests and responses without opening a listening port.
@@ -157,10 +160,11 @@ for (const edition of editions) {
     assert.ok(html.includes(`<b id="price">${price}</b>`));
     assert.ok(html.includes(`<p role="status" id="availability">${edition.availability[0]}</p>`));
     assert.ok(html.includes(`<p id="bikes">${edition.bikes}</p>`));
+    assert.ok(html.includes(`<p id="lock">${edition.lock}</p>`));
   });
 
-  test(`${edition.locale} renders the bicycle policy for a limit of one`, () => {
-    assert.equal(renderTimetable("{{bikes}}", edition.locale, 1), edition.oneBike);
+  test(`${edition.locale} retains the reservation requirement in the plural bicycle policy`, () => {
+    assert.equal(renderTimetable("{{bikes}}", edition.locale, 2), edition.multipleBikes);
   });
 
   test(`${edition.locale} switches departures and recovers from missing selection`, async () => {
@@ -196,6 +200,13 @@ for (const edition of editions) {
     }
   });
 }
+
+test("production catalogs omit the retired bicycle reservation copy", async () => {
+  for (const { locale } of editions) {
+    const catalog = await fs.readFile(new URL(`./locales/${locale}.json`, import.meta.url), "utf8");
+    assert.doesNotMatch(catalog, /No reservation is required\.|Ingen bokning krävs\.|予約は不要です。/u);
+  }
+});
 
 test("missing and unsupported locale parameters fall back to the same English page", async () => {
   const expected = await (await get("/?locale=en-US")).text();

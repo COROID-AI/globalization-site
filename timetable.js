@@ -57,7 +57,7 @@ function escapeHtml(value) {
     .replaceAll("'", "&#39;");
 }
 
-export function renderTimetable(template, locale, bikeLimit = 2) {
+export function renderTimetable(template, locale, bikeLimit = 1) {
   const { messages, timeZone, currency, fare } = markets.get(locale);
   const dates = new Intl.DateTimeFormat(locale, {
     timeZone,

@@ -22,9 +22,10 @@
   "boardingQuestion": "Vad behöver jag ta med mig?",
   "boardingInstructions": "Visa din biljett och fotolegitimation vid pir {pier}. Grinden stänger {minutes} minuter före avgång.",
   "bikes": {
-    "one": "Högst {limit} cykel får tas med per avgång. Ingen bokning krävs.",
-    "other": "Högst {limit} cyklar får tas med per avgång. Ingen bokning krävs."
+    "one": "Högst {limit} cykel får tas med per avgång. Förbokning krävs.",
+    "other": "Högst {limit} cyklar får tas med per avgång. Förbokning krävs."
   },
+  "lock": "Ta med eget cykellås.",
   "changesQuestion": "Kan jag byta avgång?",
   "changesPolicy": "Du kan boka om biljetten till en annan avgång fram till {hours} timmar före avgång. Biljetten återbetalas inte.",
   "notFound": "Vi kunde inte hitta sidan eller filen du sökte.",

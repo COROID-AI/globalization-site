@@ -54,6 +54,7 @@
           <div><span data-message="timetable.fare"></span><b id="price" dir="ltr"></b></div>
         </div>
         <p role="status" id="availability"></p>
+        <p id="bikes"></p>
       </article>
       <details id="boarding">
         <summary data-message="boarding.question"></summary>
@@ -88,6 +89,8 @@
     "timetable.fare": "Fare per passenger",
     "timetable.availability_one": "{{count}} seat left",
     "timetable.availability_other": "{{count}} seats left",
+    "timetable.bikes_one": "Each sailing allows up to {{limit}} bicycle. No reservation is required.",
+    "timetable.bikes_other": "Each sailing allows up to {{limit}} bicycles. No reservation is required.",
     "timetable.error": "Sailing details are unavailable. Choose a valid sailing.",
     "boarding.question": "What should I bring?",
     "boarding.answer": "Show your ticket and a photo ID at Pier 4. The gate closes 15 minutes before departure.",
@@ -172,19 +175,24 @@
       const plurals = new Intl.PluralRules(locale);
       const sourcePlurals = new Intl.PluralRules(sourceLocale);
 
-      function message(key, count) {
+      function message(key, count, countName = "count") {
         if (count === undefined) {
           return catalogues[locale][key] ?? catalogues[sourceLocale][key] ?? "";
         }
         const target = catalogues[locale][key + "_" + plurals.select(count)];
         const source = catalogues[sourceLocale][key + "_" + sourcePlurals.select(count)];
-        return (target ?? source ?? "").replace(/\{\{\s*count\s*\}\}/g, countFormat.format(count));
+        const formattedCount = countFormat.format(count);
+        return (target ?? source ?? "").replace(/\{\{\s*(\w+)\s*\}\}/g, (placeholder, name) =>
+          name === countName ? formattedCount : placeholder,
+        );
       }
 
       document.documentElement.lang = locale;
       for (const element of document.querySelectorAll("[data-message]")) {
         element.textContent = message(element.dataset.message);
       }
+      const bicycleLimit = 2;
+      document.querySelector("#bikes").textContent = message("timetable.bikes", bicycleLimit, "limit");
       for (const [binding, attribute] of [
         ["description", "content"],
         ["alt", "alt"],

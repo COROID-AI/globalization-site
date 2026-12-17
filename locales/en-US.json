@@ -20,6 +20,8 @@
   "timetable.fare": "Fare per passenger",
   "timetable.availability_one": "{{count}} seat left",
   "timetable.availability_other": "{{count}} seats left",
+  "timetable.bikes_one": "Each sailing allows up to {{limit}} bicycle. No reservation is required.",
+  "timetable.bikes_other": "Each sailing allows up to {{limit}} bicycles. No reservation is required.",
   "timetable.error": "Sailing details are unavailable. Choose a valid sailing.",
   "boarding.question": "What should I bring?",
   "boarding.answer": "Show your ticket and a photo ID at Pier 4. The gate closes 15 minutes before departure.",

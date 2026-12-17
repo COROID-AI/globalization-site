@@ -28,8 +28,10 @@ test("catalogues contain all page, metadata, accessibility and status messages",
   for (const locale of locales) {
     const catalogue = catalogues[locale];
     const forms = new Intl.PluralRules(locale).resolvedOptions().pluralCategories;
-    const availability = forms.map((form) => "timetable.availability_" + form);
-    const expected = [...bindings, "timetable.error", ...availability];
+    const counted = ["timetable.availability", "timetable.bikes"].flatMap((key) =>
+      forms.map((form) => key + "_" + form),
+    );
+    const expected = [...bindings, "timetable.error", ...counted];
     assert.deepEqual(Object.keys(catalogue).sort(), expected.sort(), locale);
     assert.deepEqual(
       ["en-US", "sv-SE", "ja-JP"].map((id) => catalogue["language." + id]),
@@ -37,7 +39,7 @@ test("catalogues contain all page, metadata, accessibility and status messages",
     );
     for (const key of expected) {
       assert.ok(catalogue[key].trim(), locale + " " + key);
-      const baseline = source[key] ?? source["timetable.availability_other"];
+      const baseline = source[key] ?? source[key.replace(/_[^_]+$/, "_other")];
       assert.deepEqual(placeholders(catalogue[key]), placeholders(baseline), locale + " " + key);
       for (const term of config.protectedTerms) {
         if (baseline.includes(term)) assert.ok(catalogue[key].includes(term), locale + " " + key);
@@ -51,7 +53,7 @@ test("catalogues contain all page, metadata, accessibility and status messages",
     assert.ok(page.includes(binding), binding);
   }
   assert.deepEqual([...page.matchAll(/<option value="([^"]+)"/g)].map(([, value]) => value), ["0", "1"]);
-  for (const id of ["intro", "timetable", "duration", "trip", "when", "price", "availability", "boarding"]) {
+  for (const id of ["intro", "timetable", "duration", "trip", "when", "price", "availability", "bikes", "boarding"]) {
     assert.equal([...page.matchAll(new RegExp(' id="' + id + '"', "g"))].length, 1, id);
   }
   assert.match(page, /<label for="trip"/);
@@ -76,6 +78,7 @@ test("the page falls back to English using the English plural rules", () => {
   const fixture = structuredClone(catalogues);
   delete fixture["ja-JP"]["hero.title"];
   delete fixture["ja-JP"]["timetable.availability_other"];
+  delete fixture["ja-JP"]["timetable.bikes_other"];
   const heading = { dataset: { message: "hero.title" } };
   let changeSailing;
   const trip = {
@@ -88,12 +91,14 @@ test("the page falls back to English using the English plural rules", () => {
   const when = {};
   const price = {};
   const status = {};
+  const bikes = {};
   const nodes = {
     "#catalogues": { textContent: JSON.stringify(fixture) },
     "#trip": trip,
     "#when": when,
     "#price": price,
     "#availability": status,
+    "#bikes": bikes,
   };
   const document = {
     documentElement: {},
@@ -102,14 +107,23 @@ test("the page falls back to English using the English plural rules", () => {
   };
   const location = new URL("https://example.test/?locale=ja-JP");
   const module = page.match(/<script type="module">([\s\S]*?)<\/script>/)[1];
-  runInNewContext(module, { document, location, URLSearchParams, window: { addEventListener() {} } });
+  const context = { document, location, URLSearchParams, window: { addEventListener() {} } };
+  runInNewContext(module, context);
   assert.equal(document.documentElement.lang, "ja-JP");
   assert.equal(heading.textContent, source["hero.title"]);
   assert.equal(when.dateTime, "2027-03-28T15:30:00Z");
   assert.equal(status.textContent, "8 seats left");
+  assert.equal(bikes.textContent, "Each sailing allows up to 2 bicycles. No reservation is required.");
+  assert.deepEqual(placeholders(source["timetable.bikes_one"]), ["limit"]);
+  assert.deepEqual(placeholders(source["timetable.bikes_other"]), ["limit"]);
+  assert.equal(
+    runInNewContext('message("timetable.bikes", 1, "limit")', context),
+    "Each sailing allows up to 1 bicycle. No reservation is required.",
+  );
   trip.value = "1";
   changeSailing();
   assert.equal(status.textContent, "1 seat left");
+  assert.equal(bikes.textContent, "Each sailing allows up to 2 bicycles. No reservation is required.");
   assert.equal(when.dateTime, "2027-03-28T22:30:00Z");
   assert.equal(price.textContent, new Intl.NumberFormat("ja-JP", { style: "currency", currency: "JPY" }).format(18900));
 });

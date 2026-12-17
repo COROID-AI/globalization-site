@@ -1,0 +1,106 @@
+{
+  "version": 1,
+  "cli": {
+    "version": "1.24.0",
+    "sha256": "df0bc221dca7ae90336abf3621746f579bcf8540e07f47b99b56b35d0d4c0c48"
+  },
+  "sourceLocale": "en-US",
+  "targetLocales": [
+    "sv-SE",
+    "ja-JP"
+  ],
+  "catalogs": [
+    {
+      "id": "northwake",
+      "format": "i18next-json",
+      "source": "locales/{locale}.json",
+      "keyStyle": "flat",
+      "machineOwned": true,
+      "instructions": "Keep each language choice as an autonym as specified by the glossary. Availability is a complete live status message. Keep the {{count}} placeholder in every applicable plural form. Morning ferry and Evening ferry are sailing names. The local departure time is shown separately."
+    }
+  ],
+  "cacheDirectory": "tmp/i18n-cache",
+  "context": "Northwake is a fictional passenger ferry. Follow the localization brief in README.md, including dynamic messages and errors. Keep the sailing facts and restrictions. Readers book and check crossings in the US, Sweden and Japan. The passenger crossing runs from Harbor Point to Gull Island and takes 45 minutes. Cars must stay on shore. Bring a ticket and photo ID to Pier 4. The gate closes 15 minutes before departure. Tickets may be moved to another sailing up to 24 hours before departure and are nonrefundable. Preserve route and seat IDs. The UI shows fixed local-market fares and uses the reader's locale and market time zone for formatting. This is passenger travel copy. For Swedish, use the standard words färja and passagerarfärja, including regular Swedish compounds and inflections. Use fotolegitimation as an uncountable noun or say legitimation med foto. Translate sailing as a specific scheduled departure (avgång in Swedish and 便 in Japanese). Use natural, concise fare and timetable labels. The car stays at the departure port because this ferry carries passengers only. In the headline, the slow way means the pleasure of a leisurely ferry ride.",
+  "protectedTerms": [
+    "globalization-site",
+    "Northwake"
+  ],
+  "world": {
+    "formatter": "Intl.NumberFormat and Intl.DateTimeFormat with the reader's locale",
+    "currencies": {
+      "en-US": "USD",
+      "sv-SE": "SEK",
+      "ja-JP": "JPY"
+    }
+  },
+  "glossary": [
+    {
+      "term": "English",
+      "kind": "label",
+      "targets": {
+        "sv-SE": "English",
+        "ja-JP": "English"
+      },
+      "scope": {
+        "northwake": [
+          "language."
+        ]
+      },
+      "note": "Language switch autonym. Keep exactly as written, even when it differs from the surrounding language."
+    },
+    {
+      "term": "Svenska",
+      "kind": "label",
+      "targets": {
+        "sv-SE": "Svenska",
+        "ja-JP": "Svenska"
+      },
+      "scope": {
+        "northwake": [
+          "language."
+        ]
+      },
+      "note": "Language switch autonym. Keep exactly as written, even when it differs from the surrounding language."
+    },
+    {
+      "term": "日本語",
+      "kind": "label",
+      "targets": {
+        "sv-SE": "日本語",
+        "ja-JP": "日本語"
+      },
+      "scope": {
+        "northwake": [
+          "language."
+        ]
+      },
+      "note": "Language switch autonym. Keep exactly as written, even when it differs from the surrounding language."
+    },
+    {
+      "term": "Island ferries",
+      "kind": "phrase",
+      "targets": {
+        "sv-SE": "Färjor till öarna",
+        "ja-JP": "島へのフェリー"
+      },
+      "scope": {
+        "northwake": [
+          "page.title"
+        ]
+      }
+    },
+    {
+      "term": "your time zone",
+      "kind": "phrase",
+      "targets": {
+        "sv-SE": "din tidszon",
+        "ja-JP": "お住まいの地域の時間"
+      },
+      "scope": {
+        "northwake": [
+          "timetable.departure"
+        ]
+      }
+    }
+  ]
+}

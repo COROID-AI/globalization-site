@@ -55,6 +55,7 @@
         </div>
         <p role="status" id="availability"></p>
         <p id="bikes"></p>
+        <p id="lock" data-message="timetable.lock"></p>
       </article>
       <details id="boarding">
         <summary data-message="boarding.question"></summary>
@@ -89,8 +90,9 @@
     "timetable.fare": "Fare per passenger",
     "timetable.availability_one": "{{count}} seat left",
     "timetable.availability_other": "{{count}} seats left",
-    "timetable.bikes_one": "Each sailing allows up to {{limit}} bicycle. No reservation is required.",
-    "timetable.bikes_other": "Each sailing allows up to {{limit}} bicycles. No reservation is required.",
+    "timetable.bikes_one": "Each sailing allows up to {{limit}} bicycle. Advance reservation is required.",
+    "timetable.bikes_other": "Each sailing allows up to {{limit}} bicycles. Advance reservation is required.",
+    "timetable.lock": "Bring your own lock.",
     "timetable.error": "Sailing details are unavailable. Choose a valid sailing.",
     "boarding.question": "What should I bring?",
     "boarding.answer": "Show your ticket and a photo ID at Pier 4. The gate closes 15 minutes before departure.",
@@ -194,7 +196,7 @@
       for (const element of document.querySelectorAll("[data-message]")) {
         element.textContent = message(element.dataset.message);
       }
-      const bicycleLimit = 2;
+      const bicycleLimit = 1;
       document.querySelector("#bikes").textContent = message("timetable.bikes", bicycleLimit, "limit");
       for (const [binding, attribute] of [
         ["description", "content"],

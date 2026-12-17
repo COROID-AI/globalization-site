@@ -74,12 +74,20 @@ test("packaged messages are current, idempotent and safe inside a script block",
   assert.throws(() => embedCatalogues(page, { ...hostile, "ja-JP": [] }), /non-empty object/);
 });
 
+test("the lock note has its own source message below the bicycle policy", () => {
+  assert.match(page, /<p id="bikes"><\/p>\s*<p id="lock" data-message="timetable\.lock"><\/p>/);
+  assert.equal(source["timetable.lock"], "Bring your own lock.");
+  assert.doesNotMatch(Object.values(source).join("\n"), /no reservation is required/i);
+});
+
 test("the page falls back to English using the English plural rules", () => {
   const fixture = structuredClone(catalogues);
   delete fixture["ja-JP"]["hero.title"];
   delete fixture["ja-JP"]["timetable.availability_other"];
   delete fixture["ja-JP"]["timetable.bikes_other"];
+  delete fixture["ja-JP"]["timetable.lock"];
   const heading = { dataset: { message: "hero.title" } };
+  const lock = { dataset: { message: "timetable.lock" } };
   let changeSailing;
   const trip = {
     value: "0",
@@ -103,7 +111,7 @@ test("the page falls back to English using the English plural rules", () => {
   const document = {
     documentElement: {},
     querySelector: (selector) => nodes[selector],
-    querySelectorAll: (selector) => selector === "[data-message]" ? [heading] : [],
+    querySelectorAll: (selector) => selector === "[data-message]" ? [heading, lock] : [],
   };
   const location = new URL("https://example.test/?locale=ja-JP");
   const module = page.match(/<script type="module">([\s\S]*?)<\/script>/)[1];
@@ -113,17 +121,23 @@ test("the page falls back to English using the English plural rules", () => {
   assert.equal(heading.textContent, source["hero.title"]);
   assert.equal(when.dateTime, "2027-03-28T15:30:00Z");
   assert.equal(status.textContent, "8 seats left");
-  assert.equal(bikes.textContent, "Each sailing allows up to 2 bicycles. No reservation is required.");
+  const bicyclePolicy = "Each sailing allows up to 1 bicycle. Advance reservation is required.";
+  assert.equal(bikes.textContent, bicyclePolicy);
+  assert.equal(lock.textContent, "Bring your own lock.");
   assert.deepEqual(placeholders(source["timetable.bikes_one"]), ["limit"]);
   assert.deepEqual(placeholders(source["timetable.bikes_other"]), ["limit"]);
   assert.equal(
     runInNewContext('message("timetable.bikes", 1, "limit")', context),
-    "Each sailing allows up to 1 bicycle. No reservation is required.",
+    bicyclePolicy,
+  );
+  assert.equal(
+    runInNewContext('message("timetable.bikes", 2, "limit")', context),
+    "Each sailing allows up to 2 bicycles. Advance reservation is required.",
   );
   trip.value = "1";
   changeSailing();
   assert.equal(status.textContent, "1 seat left");
-  assert.equal(bikes.textContent, "Each sailing allows up to 2 bicycles. No reservation is required.");
+  assert.equal(bikes.textContent, bicyclePolicy);
   assert.equal(when.dateTime, "2027-03-28T22:30:00Z");
   assert.equal(price.textContent, new Intl.NumberFormat("ja-JP", { style: "currency", currency: "JPY" }).format(18900));
 });

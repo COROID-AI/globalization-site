@@ -121,19 +121,19 @@ test("the bicycle policy is one message with a plural limit placeholder", () => 
 test("bicycle limits use each locale's singular and plural forms", () => {
   const expected = {
     "en-US": [
-      [1, "Each sailing allows up to 1 bicycle. No reservation is required."],
-      [2, "Each sailing allows up to 2 bicycles. No reservation is required."],
-      [10, "Each sailing allows up to 10 bicycles. No reservation is required."],
+      [1, "Each sailing allows up to 1 bicycle. Advance reservation is required."],
+      [2, "Each sailing allows up to 2 bicycles. Advance reservation is required."],
+      [10, "Each sailing allows up to 10 bicycles. Advance reservation is required."],
     ],
     "sv-SE": [
-      [1, "Upp till 1 cykel får tas med på varje avgång. Ingen bokning krävs."],
-      [2, "Upp till 2 cyklar får tas med på varje avgång. Ingen bokning krävs."],
-      [10, "Upp till 10 cyklar får tas med på varje avgång. Ingen bokning krävs."],
+      [1, "Upp till 1 cykel får tas med på varje avgång. Förhandsbokning krävs."],
+      [2, "Upp till 2 cyklar får tas med på varje avgång. Förhandsbokning krävs."],
+      [10, "Upp till 10 cyklar får tas med på varje avgång. Förhandsbokning krävs."],
     ],
     "ja-JP": [
-      [1, "自転車は各便1台までお持ち込みいただけます。ご予約は不要です。"],
-      [2, "自転車は各便2台までお持ち込みいただけます。ご予約は不要です。"],
-      [10, "自転車は各便10台までお持ち込みいただけます。ご予約は不要です。"],
+      [1, "自転車は各便1台までお持ち込みいただけます。事前のご予約が必要です。"],
+      [2, "自転車は各便2台までお持ち込みいただけます。事前のご予約が必要です。"],
+      [10, "自転車は各便10台までお持ち込みいただけます。事前のご予約が必要です。"],
     ],
   };
   assert.deepEqual(Object.keys(expected), SUPPORTED_LOCALES);
@@ -141,5 +141,31 @@ test("bicycle limits use each locale's singular and plural forms", () => {
     for (const [limit, text] of cases) {
       assert.equal(formatMessage(locale, catalogs[locale]["timetable.bikes"], { limit }), text);
     }
+  }
+});
+
+// Copy from the earlier bicycle policy, before advance reservation was required.
+const NO_RESERVATION = [/no reservation/i, /ingen bokning/i, /予約(?:は)?不要/];
+
+test("no catalog keeps the old no-reservation copy", () => {
+  for (const [locale, catalog] of Object.entries(catalogs)) {
+    for (const [key, message] of Object.entries(catalog)) {
+      for (const old of NO_RESERVATION) assert.doesNotMatch(message, old, `${locale} ${key}`);
+    }
+  }
+});
+
+test("the lock note is its own message, separate from the bicycle policy", () => {
+  const expected = {
+    "en-US": "Bring your own lock.",
+    "sv-SE": "Ta med eget lås.",
+    "ja-JP": "鍵はご自身でご用意ください。",
+  };
+  assert.deepEqual(Object.keys(expected), SUPPORTED_LOCALES);
+  for (const [locale, text] of Object.entries(expected)) {
+    const catalog = catalogs[locale];
+    assert.deepEqual(placeholders(catalog["timetable.lock"]), {}, locale);
+    assert.equal(formatMessage(locale, catalog["timetable.lock"]), text);
+    assert.ok(!catalog["timetable.bikes"].includes(text), `${locale} bicycle policy repeats the lock note`);
   }
 });

@@ -52,6 +52,7 @@ function documentFrom(html) {
     price: new FakeElement(text("price")),
     availability: new FakeElement(text("availability")),
     bikes: new FakeElement(text("bikes")),
+    lock: new FakeElement(text("lock")),
   };
   return {
     elements,
@@ -88,8 +89,9 @@ const expected = {
 for (const locale of SUPPORTED_LOCALES) {
   test(`${locale}: switching sailings re-renders time, fare and seats`, () => {
     const doc = documentFrom(renderPage(template, locale));
-    const { trip, when, price, availability, bikes } = doc.elements;
+    const { trip, when, price, availability, bikes, lock } = doc.elements;
     const bikePolicy = bikes.textContent;
+    const lockNote = lock.textContent;
     mountTimetable(doc);
 
     // The server already rendered the first sailing, so nothing is rewritten
@@ -108,9 +110,11 @@ for (const locale of SUPPORTED_LOCALES) {
     }
     assert.equal(availability.writes, 3);
     assert.equal(price.writes, 0);
-    // The bicycle policy is the same for every sailing, so it is never rewritten.
-    assert.equal(bikes.writes, 0);
+    // The bicycle policy and the lock note are the same for every sailing, so
+    // they are never rewritten.
+    assert.deepEqual([bikes.writes, lock.writes], [0, 0]);
     assert.equal(bikes.textContent, bikePolicy);
+    assert.equal(lock.textContent, lockNote);
   });
 }
 

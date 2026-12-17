@@ -66,7 +66,8 @@ const expected = {
     price: "$124.50",
     seats: "8 seats left",
     boarding: "Show your ticket and a photo ID at Pier 4. The gate closes 15 minutes before departure.",
-    bikes: "Each sailing allows up to 2 bicycles. No reservation is required.",
+    bikes: "Each sailing allows up to 1 bicycle. Advance reservation is required.",
+    lock: "Bring your own lock.",
     facts: [
       "Crossing time is 45 minutes.",
       "You can move your ticket to another sailing up to 24 hours before departure. Tickets are nonrefundable.",
@@ -77,7 +78,8 @@ const expected = {
     price: "1 290,00 kr",
     seats: "8 platser kvar",
     boarding: "Visa din biljett och en fotolegitimation vid brygga 4. Grinden stängs 15 minuter före avgång.",
-    bikes: "Upp till 2 cyklar får tas med på varje avgång. Ingen bokning krävs.",
+    bikes: "Upp till 1 cykel får tas med på varje avgång. Förhandsbokning krävs.",
+    lock: "Ta med eget lås.",
     facts: [
       "Överfarten tar 45 minuter.",
       "Du kan flytta din biljett till en annan avgång senast 24 timmar före avresa. Biljetterna återbetalas inte.",
@@ -88,7 +90,8 @@ const expected = {
     price: "￥18,900",
     seats: "残り8席",
     boarding: "4番桟橋で乗船券と写真付き身分証明書をご提示ください。乗船口は出発の15分前に閉まります。",
-    bikes: "自転車は各便2台までお持ち込みいただけます。ご予約は不要です。",
+    bikes: "自転車は各便1台までお持ち込みいただけます。事前のご予約が必要です。",
+    lock: "鍵はご自身でご用意ください。",
     facts: [
       "所要時間は45分です。",
       "出発の24時間前までであれば、乗船券を別の便に変更できます。乗船券の払い戻しはできません。",
@@ -152,8 +155,8 @@ for (const locale of SUPPORTED_LOCALES) {
 
   test(`${locale}: operational facts are intact`, async () => {
     const text = visibleText((await page(`/?locale=${locale}`)).html);
-    const { facts, boarding, bikes } = expected[locale];
-    for (const fact of [...facts, boarding, bikes]) assert.ok(text.includes(fact), fact);
+    const { facts, boarding, bikes, lock } = expected[locale];
+    for (const fact of [...facts, boarding, bikes, lock]) assert.ok(text.includes(fact), fact);
   });
 
   test(`${locale}: the bicycle policy is under #bikes and the boarding message is intact`, async () => {
@@ -165,6 +168,13 @@ for (const locale of SUPPORTED_LOCALES) {
     assert.ok(boarding, "#boarding keeps one question and one answer");
     assert.equal(decode(boarding[1]), messages["faq.bring.question"]);
     assert.equal(decode(boarding[2]), expected[locale].boarding);
+  });
+
+  test(`${locale}: the lock note is a separate paragraph under #lock after the bicycle policy`, async () => {
+    const { html } = await page(`/?locale=${locale}`);
+    assert.equal(byId(html, "lock"), expected[locale].lock);
+    const timetable = capture(html, /<article id="timetable">([\s\S]*?)<\/article>/);
+    assert.match(timetable, /<p id="bikes">[^<]*<\/p>\s*<p id="lock">[^<]*<\/p>/);
   });
 
   test(`${locale}: language switch`, async () => {
@@ -189,7 +199,7 @@ for (const locale of SUPPORTED_LOCALES) {
 
   test(`${locale}: DOM ids and script hooks are preserved`, async () => {
     const { html } = await page(`/?locale=${locale}`);
-    for (const id of ["intro", "timetable", "duration", "trip", "when", "price", "availability", "bikes", "boarding"]) {
+    for (const id of ["intro", "timetable", "duration", "trip", "when", "price", "availability", "bikes", "lock", "boarding"]) {
       assert.equal(html.split(`id="${id}"`).length - 1, 1, `#${id}`);
     }
     for (const hook of [
@@ -232,8 +242,17 @@ test("en-US keeps the english-v1 wording", async () => {
 test("Swedish and Japanese pages show no English source text", async () => {
   for (const locale of ["sv-SE", "ja-JP"]) {
     const text = plain(userFacingText((await page(`/?locale=${locale}`)).html));
-    for (const english of [...ENGLISH_V1, expected["en-US"].bikes]) {
+    for (const english of [...ENGLISH_V1, expected["en-US"].bikes, expected["en-US"].lock]) {
       assert.ok(!text.includes(english), `${locale} shows "${english}"`);
+    }
+  }
+});
+
+test("no page shows the old no-reservation bicycle policy", async () => {
+  for (const locale of SUPPORTED_LOCALES) {
+    const text = plain(userFacingText((await page(`/?locale=${locale}`)).html));
+    for (const old of [/no reservation/i, /ingen bokning/i, /予約(?:は)?不要/]) {
+      assert.doesNotMatch(text, old, locale);
     }
   }
 });

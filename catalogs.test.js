@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readdir, readFile } from "node:fs/promises";
-import { DEFAULT_LOCALE, SUPPORTED_LOCALES, parseMessage } from "./l10n.js";
+import { DEFAULT_LOCALE, SUPPORTED_LOCALES, formatMessage, parseMessage } from "./l10n.js";
 
 const directory = new URL("./locales/", import.meta.url);
 const catalogs = Object.fromEntries(
@@ -109,5 +109,37 @@ test("Swedish and Japanese messages are translated", () => {
   for (const [key, message] of Object.entries(catalogs["ja-JP"])) {
     assert.match(message, /[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}]/u, key);
     assert.doesNotMatch(literalText(message), /[?!,]/, `${key} uses ASCII punctuation`);
+  }
+});
+
+test("the bicycle policy is one message with a plural limit placeholder", () => {
+  for (const [locale, catalog] of Object.entries(catalogs)) {
+    assert.deepEqual(placeholders(catalog["timetable.bikes"]), { limit: "plural" }, locale);
+  }
+});
+
+test("bicycle limits use each locale's singular and plural forms", () => {
+  const expected = {
+    "en-US": [
+      [1, "Each sailing allows up to 1 bicycle. No reservation is required."],
+      [2, "Each sailing allows up to 2 bicycles. No reservation is required."],
+      [10, "Each sailing allows up to 10 bicycles. No reservation is required."],
+    ],
+    "sv-SE": [
+      [1, "Upp till 1 cykel får tas med på varje avgång. Ingen bokning krävs."],
+      [2, "Upp till 2 cyklar får tas med på varje avgång. Ingen bokning krävs."],
+      [10, "Upp till 10 cyklar får tas med på varje avgång. Ingen bokning krävs."],
+    ],
+    "ja-JP": [
+      [1, "自転車は各便1台までお持ち込みいただけます。ご予約は不要です。"],
+      [2, "自転車は各便2台までお持ち込みいただけます。ご予約は不要です。"],
+      [10, "自転車は各便10台までお持ち込みいただけます。ご予約は不要です。"],
+    ],
+  };
+  assert.deepEqual(Object.keys(expected), SUPPORTED_LOCALES);
+  for (const [locale, cases] of Object.entries(expected)) {
+    for (const [limit, text] of cases) {
+      assert.equal(formatMessage(locale, catalogs[locale]["timetable.bikes"], { limit }), text);
+    }
   }
 });

@@ -65,9 +65,10 @@ const expected = {
     when: "Mar 28, 2027, 11:30 AM",
     price: "$124.50",
     seats: "8 seats left",
+    boarding: "Show your ticket and a photo ID at Pier 4. The gate closes 15 minutes before departure.",
+    bikes: "Each sailing allows up to 2 bicycles. No reservation is required.",
     facts: [
       "Crossing time is 45 minutes.",
-      "Show your ticket and a photo ID at Pier 4. The gate closes 15 minutes before departure.",
       "You can move your ticket to another sailing up to 24 hours before departure. Tickets are nonrefundable.",
     ],
   },
@@ -75,9 +76,10 @@ const expected = {
     when: "28 mars 2027 17:30",
     price: "1 290,00 kr",
     seats: "8 platser kvar",
+    boarding: "Visa din biljett och en fotolegitimation vid brygga 4. Grinden stängs 15 minuter före avgång.",
+    bikes: "Upp till 2 cyklar får tas med på varje avgång. Ingen bokning krävs.",
     facts: [
       "Överfarten tar 45 minuter.",
-      "Visa din biljett och en fotolegitimation vid brygga 4. Grinden stängs 15 minuter före avgång.",
       "Du kan flytta din biljett till en annan avgång senast 24 timmar före avresa. Biljetterna återbetalas inte.",
     ],
   },
@@ -85,9 +87,10 @@ const expected = {
     when: "2027/03/29 0:30",
     price: "￥18,900",
     seats: "残り8席",
+    boarding: "4番桟橋で乗船券と写真付き身分証明書をご提示ください。乗船口は出発の15分前に閉まります。",
+    bikes: "自転車は各便2台までお持ち込みいただけます。ご予約は不要です。",
     facts: [
       "所要時間は45分です。",
-      "4番桟橋で乗船券と写真付き身分証明書をご提示ください。乗船口は出発の15分前に閉まります。",
       "出発の24時間前までであれば、乗船券を別の便に変更できます。乗船券の払い戻しはできません。",
     ],
   },
@@ -149,7 +152,19 @@ for (const locale of SUPPORTED_LOCALES) {
 
   test(`${locale}: operational facts are intact`, async () => {
     const text = visibleText((await page(`/?locale=${locale}`)).html);
-    for (const fact of expected[locale].facts) assert.ok(text.includes(fact), fact);
+    const { facts, boarding, bikes } = expected[locale];
+    for (const fact of [...facts, boarding, bikes]) assert.ok(text.includes(fact), fact);
+  });
+
+  test(`${locale}: the bicycle policy is under #bikes and the boarding message is intact`, async () => {
+    const { html } = await page(`/?locale=${locale}`);
+    assert.equal(byId(html, "bikes"), expected[locale].bikes);
+    const timetable = capture(html, /<article id="timetable">([\s\S]*?)<\/article>/);
+    assert.match(timetable, /<p id="bikes">/);
+    const boarding = /<details id="boarding">\s*<summary>([^<]*)<\/summary>\s*<p>([^<]*)<\/p>\s*<\/details>/.exec(html);
+    assert.ok(boarding, "#boarding keeps one question and one answer");
+    assert.equal(decode(boarding[1]), messages["faq.bring.question"]);
+    assert.equal(decode(boarding[2]), expected[locale].boarding);
   });
 
   test(`${locale}: language switch`, async () => {
@@ -174,7 +189,7 @@ for (const locale of SUPPORTED_LOCALES) {
 
   test(`${locale}: DOM ids and script hooks are preserved`, async () => {
     const { html } = await page(`/?locale=${locale}`);
-    for (const id of ["intro", "timetable", "duration", "trip", "when", "price", "availability", "boarding"]) {
+    for (const id of ["intro", "timetable", "duration", "trip", "when", "price", "availability", "bikes", "boarding"]) {
       assert.equal(html.split(`id="${id}"`).length - 1, 1, `#${id}`);
     }
     for (const hook of [
@@ -217,7 +232,7 @@ test("en-US keeps the english-v1 wording", async () => {
 test("Swedish and Japanese pages show no English source text", async () => {
   for (const locale of ["sv-SE", "ja-JP"]) {
     const text = plain(userFacingText((await page(`/?locale=${locale}`)).html));
-    for (const english of ENGLISH_V1) {
+    for (const english of [...ENGLISH_V1, expected["en-US"].bikes]) {
       assert.ok(!text.includes(english), `${locale} shows "${english}"`);
     }
   }

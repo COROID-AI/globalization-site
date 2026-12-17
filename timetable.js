@@ -12,4 +12,5 @@ export const service = Object.freeze({
   boardingPier: "4",
   gateClosesMinutes: 15,
   changeDeadlineHours: 24,
+  bicyclesPerSailing: 2,
 });

@@ -34,6 +34,7 @@ function message(locale, key) {
 // Placeholder values for the static messages in index.html.
 const messageValues = {
   "timetable.duration": { minutes: service.crossingMinutes },
+  "timetable.bikes": { limit: service.bicyclesPerSailing },
   "faq.bring.answer": {
     pier: service.boardingPier,
     minutes: service.gateClosesMinutes,

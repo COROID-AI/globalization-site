@@ -1,20 +1,34 @@
-const sailings = [
-  { at: "2027-03-28T15:30:00Z", left: 8 },
-  { at: "2027-03-28T22:30:00Z", left: 1 },
-];
-const trip = document.querySelector("#trip");
-function display() {
-  const { at, left } = sailings[trip.selectedIndex];
-  const time = document.querySelector("#when");
-  time.dateTime = at;
-  time.textContent = new Date(at).toLocaleString("en-US", {
-    timeZone: "America/New_York",
-    dateStyle: "medium",
-    timeStyle: "short",
-  });
-  document.querySelector("#price").textContent = "$" + (124.5).toFixed(2);
-  document.querySelector("#availability").textContent =
-    left + (left === 1 ? " seat left" : " seats left");
+// Re-renders the chosen sailing in the reader's locale. The server embeds the
+// locale, the sailings and the one message this needs in #timetable-data, and
+// the formatting is shared with the server through l10n.js.
+import { formatDeparture, formatFare, formatMessage } from "./l10n.js";
+
+export function mountTimetable(doc) {
+  const { locale, sailings, messages } = JSON.parse(
+    doc.getElementById("timetable-data").textContent,
+  );
+  const trip = doc.querySelector("#trip");
+  function display() {
+    const sailing = sailings[trip.selectedIndex];
+    if (!sailing) return;
+    const { at, left } = sailing;
+    const time = doc.querySelector("#when");
+    time.dateTime = at;
+    setText(time, formatDeparture(locale, at));
+    setText(doc.querySelector("#price"), formatFare(locale));
+    setText(
+      doc.querySelector("#availability"),
+      formatMessage(locale, messages.seatsLeft, { seats: left }),
+    );
+  }
+  trip.addEventListener("change", display);
+  display();
 }
-trip.addEventListener("change", display);
-display();
+
+// #availability is a live region: rewriting identical text could make a
+// screen reader announce it again, so only changed text is written.
+function setText(element, text) {
+  if (element.textContent !== text) element.textContent = text;
+}
+
+if (typeof document !== "undefined") mountTimetable(document);

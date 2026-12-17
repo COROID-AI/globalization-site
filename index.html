@@ -1,67 +1,63 @@
 <!doctype html>
-<html lang="en-US">
+<html lang="{{locale}}" dir="{{dir}}">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Northwake | Island ferries</title>
-    <meta
-      name="description"
-      content="Find your crossing from Harbor Point to Gull Island and check boarding times."
-    />
+    <title>{{meta.title}}</title>
+    <meta name="description" content="{{meta.description}}" />
+    {{{alternateLinks}}}
     <link rel="stylesheet" href="style.css" />
     <script type="module" src="sailings.js"></script>
   </head>
   <body>
     <header>
-      <strong>≋ Northwake</strong><a href="#boarding">Boarding guide</a>
+      <strong translate="no">≋ Northwake</strong>
+      <div class="header-links">
+        <a href="#boarding">{{nav.boardingGuide}}</a>
+        <nav class="language-switch" aria-label="{{nav.languageSwitch}}">
+          <ul translate="no">
+            {{{languageLinks}}}
+          </ul>
+        </nav>
+      </div>
     </header>
     <main>
       <section>
         <div>
-          <h1>Take the slow way to Gull Island.</h1>
-          <p id="intro">
-            Leave the car on shore. Our passenger ferry takes you past the
-            lighthouse and straight to the village pier.
-          </p>
-          <a class="button" href="#timetable">Find a crossing</a>
+          <h1>{{hero.heading}}</h1>
+          <p id="intro">{{hero.intro}}</p>
+          <a class="button" href="#timetable">{{hero.findCrossing}}</a>
         </div>
-        <img
-          src="crossing.svg"
-          alt="A blue ferry passing the lighthouse at sunset"
-        />
+        <img src="crossing.svg" alt="{{hero.imageAlt}}" />
       </section>
       <article id="timetable">
-        <h2>Harbor Point to Gull Island</h2>
-        <p id="duration">Crossing time is 45 minutes.</p>
+        <h2>{{timetable.route}}</h2>
+        <p id="duration">{{timetable.duration}}</p>
         <div class="times">
           <div>
-            <label for="trip">Choose a sailing</label>
+            <label for="trip">{{timetable.chooseSailing}}</label>
             <select id="trip">
-              <option value="0">Morning ferry</option>
-              <option value="1">Evening ferry</option>
+              <option value="0">{{timetable.sailing.morning}}</option>
+              <option value="1">{{timetable.sailing.evening}}</option>
             </select>
           </div>
           <div>
-            <span>Departure in your time zone</span><time id="when"></time>
+            <span>{{timetable.departureLabel}}</span><time id="when" datetime="{{departureInstant}}">{{departure}}</time>
           </div>
-          <div><span>Fare per passenger</span><b id="price"></b></div>
+          <div><span>{{timetable.fareLabel}}</span><b id="price">{{fare}}</b></div>
         </div>
-        <p role="status" id="availability"></p>
+        <p role="status" id="availability">{{availability}}</p>
+        <noscript><p>{{timetable.noScript}}</p></noscript>
       </article>
       <details id="boarding">
-        <summary>What should I bring?</summary>
-        <p>
-          Show your ticket and a photo ID at Pier 4. The gate closes 15 minutes
-          before departure.
-        </p>
+        <summary>{{faq.bring.question}}</summary>
+        <p>{{faq.bring.answer}}</p>
       </details>
       <details>
-        <summary>Can I change my sailing?</summary>
-        <p>
-          You can move your ticket to another sailing up to 24 hours before
-          departure. Tickets are nonrefundable.
-        </p>
+        <summary>{{faq.change.question}}</summary>
+        <p>{{faq.change.answer}}</p>
       </details>
     </main>
+    <script type="application/json" id="timetable-data">{{{clientData}}}</script>
   </body>
 </html>

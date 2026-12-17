@@ -21,6 +21,10 @@
   "sailingUnavailable": "Sailing details are unavailable. Choose a sailing to try again.",
   "boardingQuestion": "What should I bring?",
   "boardingInstructions": "Show your ticket and a photo ID at Pier {pier}. The gate closes {minutes} minutes before departure.",
+  "bikes": {
+    "one": "Each sailing allows up to {limit} bicycle. No reservation is required.",
+    "other": "Each sailing allows up to {limit} bicycles. No reservation is required."
+  },
   "changesQuestion": "Can I change my sailing?",
   "changesPolicy": "You can move your ticket to another sailing up to {hours} hours before departure. Tickets are nonrefundable.",
   "notFound": "We couldn’t find the requested page or file.",

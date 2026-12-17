@@ -7,6 +7,7 @@ import { Duplex, PassThrough } from "node:stream";
 import { text } from "node:stream/consumers";
 import { runInNewContext } from "node:vm";
 import { server } from "./http.js";
+import { renderTimetable } from "./timetable.js";
 
 const editions = [
   {
@@ -28,6 +29,8 @@ const editions = [
     ],
     options: ["Morning ferry", "Evening ferry"],
     availability: ["8 seats left", "1 seat left"],
+    bikes: "Each sailing allows up to 2 bicycles. No reservation is required.",
+    oneBike: "Each sailing allows up to 1 bicycle. No reservation is required.",
     invalidSailing: "Sailing details are unavailable. Choose a sailing to try again.",
     notFound: "We couldn’t find the requested page or file.",
     serverError: "We couldn’t load the requested page or file. Please try again.",
@@ -51,6 +54,8 @@ const editions = [
     ],
     options: ["Morgonfärjan", "Kvällsfärjan"],
     availability: ["8 platser kvar", "1 plats kvar"],
+    bikes: "Högst 2 cyklar får tas med per avgång. Ingen bokning krävs.",
+    oneBike: "Högst 1 cykel får tas med per avgång. Ingen bokning krävs.",
     invalidSailing: "Det går inte att visa information om avgången. Välj en avgång för att försöka igen.",
     notFound: "Vi kunde inte hitta sidan eller filen du sökte.",
     serverError: "Det gick inte att läsa in sidan eller filen. Försök igen.",
@@ -74,6 +79,8 @@ const editions = [
     ],
     options: ["朝の便", "夜の便"],
     availability: ["残り8席", "残り1席"],
+    bikes: "各便に自転車を2台まで持ち込めます。予約は不要です。",
+    oneBike: "各便に自転車を1台まで持ち込めます。予約は不要です。",
     invalidSailing: "運航情報を表示できません。便を選び直してください。",
     notFound: "お探しのページまたはファイルが見つかりませんでした。",
     serverError: "ページまたはファイルを読み込めませんでした。もう一度お試しください。",
@@ -81,7 +88,7 @@ const editions = [
 ];
 
 const instants = ["2027-03-28T15:30:00Z", "2027-03-28T22:30:00Z"];
-const ids = ["intro", "timetable", "duration", "trip", "when", "price", "availability", "boarding"];
+const ids = ["intro", "timetable", "duration", "trip", "when", "price", "availability", "bikes", "boarding"];
 
 async function get(path, { headers } = {}) {
   // Carry actual HTTP requests and responses without opening a listening port.
@@ -149,6 +156,11 @@ for (const edition of editions) {
     assert.ok(html.includes(`<time id="when" datetime="${instants[0]}">${times[0]}</time>`));
     assert.ok(html.includes(`<b id="price">${price}</b>`));
     assert.ok(html.includes(`<p role="status" id="availability">${edition.availability[0]}</p>`));
+    assert.ok(html.includes(`<p id="bikes">${edition.bikes}</p>`));
+  });
+
+  test(`${edition.locale} renders the bicycle policy for a limit of one`, () => {
+    assert.equal(renderTimetable("{{bikes}}", edition.locale, 1), edition.oneBike);
   });
 
   test(`${edition.locale} switches departures and recovers from missing selection`, async () => {

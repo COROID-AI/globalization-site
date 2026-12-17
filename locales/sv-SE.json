@@ -21,6 +21,10 @@
   "sailingUnavailable": "Det går inte att visa information om avgången. Välj en avgång för att försöka igen.",
   "boardingQuestion": "Vad behöver jag ta med mig?",
   "boardingInstructions": "Visa din biljett och fotolegitimation vid pir {pier}. Grinden stänger {minutes} minuter före avgång.",
+  "bikes": {
+    "one": "Högst {limit} cykel får tas med per avgång. Ingen bokning krävs.",
+    "other": "Högst {limit} cyklar får tas med per avgång. Ingen bokning krävs."
+  },
   "changesQuestion": "Kan jag byta avgång?",
   "changesPolicy": "Du kan boka om biljetten till en annan avgång fram till {hours} timmar före avgång. Biljetten återbetalas inte.",
   "notFound": "Vi kunde inte hitta sidan eller filen du sökte.",

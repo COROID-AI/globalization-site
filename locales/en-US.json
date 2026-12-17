@@ -1,0 +1,28 @@
+{
+  "title": "Northwake | Island ferries",
+  "description": "Find your crossing from {origin} to {destination} and check boarding times.",
+  "languageSwitch": "Language",
+  "boardingGuide": "Boarding guide",
+  "headline": "Take the slow way to {destination}.",
+  "intro": "Leave the car on shore. Our passenger ferry takes you past the lighthouse and straight to the village pier.",
+  "findCrossing": "Find a crossing",
+  "crossingAlt": "A blue ferry passing the lighthouse at sunset",
+  "route": "{origin} to {destination}",
+  "duration": "Crossing time is {minutes} minutes.",
+  "chooseSailing": "Choose a sailing",
+  "morningFerry": "Morning ferry",
+  "eveningFerry": "Evening ferry",
+  "departure": "Departure in your time zone",
+  "fare": "Fare per passenger",
+  "availability": {
+    "one": "{count} seat left",
+    "other": "{count} seats left"
+  },
+  "sailingUnavailable": "Sailing details are unavailable. Choose a sailing to try again.",
+  "boardingQuestion": "What should I bring?",
+  "boardingInstructions": "Show your ticket and a photo ID at Pier {pier}. The gate closes {minutes} minutes before departure.",
+  "changesQuestion": "Can I change my sailing?",
+  "changesPolicy": "You can move your ticket to another sailing up to {hours} hours before departure. Tickets are nonrefundable.",
+  "notFound": "We couldn’t find the requested page or file.",
+  "serverError": "We couldn’t load the requested page or file. Please try again."
+}

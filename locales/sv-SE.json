@@ -1,0 +1,28 @@
+{
+  "title": "Northwake | Skärgårdsfärjor",
+  "description": "Hitta din avgång från {origin} till {destination} och kontrollera tiderna för ombordstigning.",
+  "languageSwitch": "Språk",
+  "boardingGuide": "Inför ombordstigning",
+  "headline": "Ta den lugna vägen till {destination}.",
+  "intro": "Låt bilen stå kvar på land. Passagerarfärjan tar dig förbi fyren och raka vägen till byns brygga.",
+  "findCrossing": "Hitta en avgång",
+  "crossingAlt": "En blå färja passerar fyren i solnedgången",
+  "route": "{origin} till {destination}",
+  "duration": "Överfarten tar {minutes} minuter.",
+  "chooseSailing": "Välj en avgång",
+  "morningFerry": "Morgonfärjan",
+  "eveningFerry": "Kvällsfärjan",
+  "departure": "Avgång i din tidszon",
+  "fare": "Pris per passagerare",
+  "availability": {
+    "one": "{count} plats kvar",
+    "other": "{count} platser kvar"
+  },
+  "sailingUnavailable": "Det går inte att visa information om avgången. Välj en avgång för att försöka igen.",
+  "boardingQuestion": "Vad behöver jag ta med mig?",
+  "boardingInstructions": "Visa din biljett och fotolegitimation vid pir {pier}. Grinden stänger {minutes} minuter före avgång.",
+  "changesQuestion": "Kan jag byta avgång?",
+  "changesPolicy": "Du kan boka om biljetten till en annan avgång fram till {hours} timmar före avgång. Biljetten återbetalas inte.",
+  "notFound": "Vi kunde inte hitta sidan eller filen du sökte.",
+  "serverError": "Det gick inte att läsa in sidan eller filen. Försök igen."
+}

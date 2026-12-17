@@ -1,0 +1,27 @@
+{
+  "title": "Northwake | 島へのフェリー",
+  "description": "{origin}から{destination}へのフェリーを探し、乗船時刻をご確認ください。",
+  "languageSwitch": "言語",
+  "boardingGuide": "乗船案内",
+  "headline": "船でのんびり、{destination}へ。",
+  "intro": "車は陸に置いて、旅客フェリーへ。灯台を通り過ぎ、島の集落の桟橋まで直行します。",
+  "findCrossing": "フェリーを探す",
+  "crossingAlt": "夕暮れに灯台のそばを通る青いフェリー",
+  "route": "{origin}から{destination}へ",
+  "duration": "所要時間は{minutes}分です。",
+  "chooseSailing": "乗船する便を選ぶ",
+  "morningFerry": "朝の便",
+  "eveningFerry": "夜の便",
+  "departure": "お住まいのタイムゾーンでの出航時刻",
+  "fare": "1名あたりの運賃",
+  "availability": {
+    "other": "残り{count}席"
+  },
+  "sailingUnavailable": "運航情報を表示できません。便を選び直してください。",
+  "boardingQuestion": "乗船には何が必要ですか？",
+  "boardingInstructions": "第{pier}桟橋で、乗船券と顔写真付きの身分証明書をご提示ください。乗船口は出航の{minutes}分前に閉まります。",
+  "changesQuestion": "乗船する便を変更できますか？",
+  "changesPolicy": "出航の{hours}時間前まで、別の便に変更できます。乗船券の払い戻しはできません。",
+  "notFound": "お探しのページまたはファイルが見つかりませんでした。",
+  "serverError": "ページまたはファイルを読み込めませんでした。もう一度お試しください。"
+}

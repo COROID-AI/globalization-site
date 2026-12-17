@@ -26,6 +26,24 @@ section,
 header {
   padding: 24px 0;
 }
+.header-links,
+.language-switch {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+.language-switch {
+  gap: 4px 8px;
+}
+.language-switch a {
+  padding: 4px 8px;
+}
+.language-switch [aria-current="page"] {
+  background: #d7efef;
+  border-radius: 4px;
+  font-weight: 600;
+}
 strong {
   font-size: 26px;
   font-weight: 800;

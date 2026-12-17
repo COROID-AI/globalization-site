@@ -3,65 +3,240 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Northwake | Island ferries</title>
-    <meta
-      name="description"
-      content="Find your crossing from Harbor Point to Gull Island and check boarding times."
-    />
+    <title data-message="page.title"></title>
+    <meta name="description" content="" data-description="page.description" />
     <link rel="stylesheet" href="style.css" />
-    <script type="module" src="sailings.js"></script>
+    <style>
+      header nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px 14px;
+      }
+
+      header nav a[aria-current="page"] {
+        font-weight: bold;
+      }
+    </style>
   </head>
   <body>
     <header>
-      <strong>≋ Northwake</strong><a href="#boarding">Boarding guide</a>
+      <strong><bdi aria-hidden="true">≋</bdi> <bdi data-message="header.brand"></bdi></strong>
+      <a href="#boarding" data-message="header.boarding"></a>
+      <nav data-label="language.label">
+        <a href="?locale=en-US" hreflang="en-US" lang="en-US" data-message="language.en-US"></a>
+        <a href="?locale=sv-SE" hreflang="sv-SE" lang="sv-SE" data-message="language.sv-SE"></a>
+        <a href="?locale=ja-JP" hreflang="ja-JP" lang="ja-JP" data-message="language.ja-JP"></a>
+      </nav>
     </header>
     <main>
       <section>
         <div>
-          <h1>Take the slow way to Gull Island.</h1>
-          <p id="intro">
-            Leave the car on shore. Our passenger ferry takes you past the
-            lighthouse and straight to the village pier.
-          </p>
-          <a class="button" href="#timetable">Find a crossing</a>
+          <h1 data-message="hero.title"></h1>
+          <p id="intro" data-message="hero.intro"></p>
+          <a class="button" href="#timetable" data-message="hero.action"></a>
         </div>
-        <img
-          src="crossing.svg"
-          alt="A blue ferry passing the lighthouse at sunset"
-        />
+        <img src="crossing.svg" alt="" data-alt="hero.imageAlt" />
       </section>
       <article id="timetable">
-        <h2>Harbor Point to Gull Island</h2>
-        <p id="duration">Crossing time is 45 minutes.</p>
+        <h2 data-message="timetable.route"></h2>
+        <p id="duration" data-message="timetable.duration"></p>
         <div class="times">
           <div>
-            <label for="trip">Choose a sailing</label>
+            <label for="trip" data-message="timetable.choose"></label>
             <select id="trip">
-              <option value="0">Morning ferry</option>
-              <option value="1">Evening ferry</option>
+              <option value="0" data-message="timetable.morning"></option>
+              <option value="1" data-message="timetable.evening"></option>
             </select>
           </div>
           <div>
-            <span>Departure in your time zone</span><time id="when"></time>
+            <span data-message="timetable.departure"></span><time id="when" dir="ltr"></time>
           </div>
-          <div><span>Fare per passenger</span><b id="price"></b></div>
+          <div><span data-message="timetable.fare"></span><b id="price" dir="ltr"></b></div>
         </div>
         <p role="status" id="availability"></p>
       </article>
       <details id="boarding">
-        <summary>What should I bring?</summary>
-        <p>
-          Show your ticket and a photo ID at Pier 4. The gate closes 15 minutes
-          before departure.
-        </p>
+        <summary data-message="boarding.question"></summary>
+        <p data-message="boarding.answer"></p>
       </details>
       <details>
-        <summary>Can I change my sailing?</summary>
-        <p>
-          You can move your ticket to another sailing up to 24 hours before
-          departure. Tickets are nonrefundable.
-        </p>
+        <summary data-message="changes.question"></summary>
+        <p data-message="changes.answer"></p>
       </details>
     </main>
+    <script type="application/json" id="catalogues">
+{
+  "en-US": {
+    "page.title": "Northwake | Island ferries",
+    "page.description": "Find your crossing from Harbor Point to Gull Island and check boarding times.",
+    "header.brand": "Northwake",
+    "header.boarding": "Boarding guide",
+    "language.label": "Language",
+    "language.en-US": "English",
+    "language.sv-SE": "Svenska",
+    "language.ja-JP": "日本語",
+    "hero.title": "Take the slow way to Gull Island.",
+    "hero.intro": "Leave the car on shore. Our passenger ferry takes you past the lighthouse and straight to the village pier.",
+    "hero.action": "Find a crossing",
+    "hero.imageAlt": "A blue ferry passing the lighthouse at sunset",
+    "timetable.route": "Harbor Point to Gull Island",
+    "timetable.duration": "Crossing time is 45 minutes.",
+    "timetable.choose": "Choose a sailing",
+    "timetable.morning": "Morning ferry",
+    "timetable.evening": "Evening ferry",
+    "timetable.departure": "Departure in your time zone",
+    "timetable.fare": "Fare per passenger",
+    "timetable.availability_one": "{{count}} seat left",
+    "timetable.availability_other": "{{count}} seats left",
+    "timetable.error": "Sailing details are unavailable. Choose a valid sailing.",
+    "boarding.question": "What should I bring?",
+    "boarding.answer": "Show your ticket and a photo ID at Pier 4. The gate closes 15 minutes before departure.",
+    "changes.question": "Can I change my sailing?",
+    "changes.answer": "You can move your ticket to another sailing up to 24 hours before departure. Tickets are nonrefundable."
+  },
+  "sv-SE": {
+    "page.title": "Northwake | Färjor till öarna",
+    "page.description": "Hitta din avgång från Harbor Point till Gull Island och kontrollera ombordstigningstiderna.",
+    "header.brand": "Northwake",
+    "header.boarding": "Ombordstigningsguide",
+    "language.label": "Språk",
+    "language.en-US": "English",
+    "language.sv-SE": "Svenska",
+    "language.ja-JP": "日本語",
+    "hero.title": "Välj den långsamma vägen till Gull Island.",
+    "hero.intro": "Lämna bilen på land. Vår passagerarfärja tar dig förbi fyren och rakt ut till byhamnen.",
+    "hero.action": "Hitta en avgång",
+    "hero.imageAlt": "En blå färja som passerar fyren vid solnedgången",
+    "timetable.route": "Harbor Point till Gull Island",
+    "timetable.duration": "Överfarten tar 45 minuter.",
+    "timetable.choose": "Välj en avgång",
+    "timetable.morning": "Morgonfärjan",
+    "timetable.evening": "Kvällsfärjan",
+    "timetable.departure": "Avgång i din tidszon",
+    "timetable.fare": "Biljettpris per passagerare",
+    "timetable.availability_one": "{{count}} säte kvar",
+    "timetable.availability_other": "{{count}} säten kvar",
+    "timetable.error": "Uppgifter om avgången finns inte tillgängliga. Välj en giltig avgång.",
+    "boarding.question": "Vad ska jag ta med?",
+    "boarding.answer": "Visa din biljett och legitimation med foto vid Pier 4. Grinden stänger 15 minuter före avgång.",
+    "changes.question": "Kan jag ändra min avgång?",
+    "changes.answer": "Du kan flytta din biljett till en annan avgång upp till 24 timmar före avgång. Biljetterna är icke återbetalningsbara."
+  },
+  "ja-JP": {
+    "page.title": "Northwake | 島へのフェリー",
+    "page.description": "ハーバーポイントからガル島への航路を探して、乗船時間を確認しましょう。",
+    "header.brand": "Northwake",
+    "header.boarding": "乗船ガイド",
+    "language.label": "言語",
+    "language.en-US": "English",
+    "language.sv-SE": "Svenska",
+    "language.ja-JP": "日本語",
+    "hero.title": "ガル島へはのんびりしたフェリー旅で行こう。",
+    "hero.intro": "車は岸に置いていきましょう。当社の旅客フェリーなら、灯台のそばを通って村の桟橋へまっすぐ向かえます。",
+    "hero.action": "航路を探す",
+    "hero.imageAlt": "夕暮れ時に灯台のそばを通過する青いフェリー",
+    "timetable.route": "ハーバーポイント発ガル島行き",
+    "timetable.duration": "航行時間は45分です。",
+    "timetable.choose": "便を選ぶ",
+    "timetable.morning": "朝の便",
+    "timetable.evening": "夕方の便",
+    "timetable.departure": "お住まいの地域の時間での出発",
+    "timetable.fare": "乗客1人あたりの運賃",
+    "timetable.availability_other": "{{count}}席残り",
+    "timetable.error": "便の詳細は利用できません。有効な便を選んでください。",
+    "boarding.question": "何を持参すればよいですか？",
+    "boarding.answer": "ピア4でチケットと写真付き身分証明書を提示してください。ゲートは出発の15分前に閉まります。",
+    "changes.question": "便を変更できますか？",
+    "changes.answer": "出発の24時間前までなら、チケットを別の便に移せます。チケットは返金できません。"
+  }
+}
+    </script><!-- End embedded catalogues -->
+    <script type="module">
+      const catalogues = JSON.parse(document.querySelector("#catalogues").textContent);
+      const sourceLocale = "en-US";
+      const markets = {
+        "en-US": { currency: "USD", fare: 124.5, timeZone: "America/New_York" },
+        "sv-SE": { currency: "SEK", fare: 1290, timeZone: "Europe/Stockholm" },
+        "ja-JP": { currency: "JPY", fare: 18900, timeZone: "Asia/Tokyo" },
+      };
+      const requestedLocale = new URLSearchParams(location.search).get("locale");
+      const locale = Object.hasOwn(markets, requestedLocale) ? requestedLocale : sourceLocale;
+      const { currency, fare, timeZone } = markets[locale];
+      const timeFormat = new Intl.DateTimeFormat(locale, {
+        dateStyle: "medium",
+        timeStyle: "short",
+        timeZone,
+      });
+      const fareFormat = new Intl.NumberFormat(locale, { style: "currency", currency });
+      const countFormat = new Intl.NumberFormat(locale);
+      const plurals = new Intl.PluralRules(locale);
+      const sourcePlurals = new Intl.PluralRules(sourceLocale);
+
+      function message(key, count) {
+        if (count === undefined) {
+          return catalogues[locale][key] ?? catalogues[sourceLocale][key] ?? "";
+        }
+        const target = catalogues[locale][key + "_" + plurals.select(count)];
+        const source = catalogues[sourceLocale][key + "_" + sourcePlurals.select(count)];
+        return (target ?? source ?? "").replace(/\{\{\s*count\s*\}\}/g, countFormat.format(count));
+      }
+
+      document.documentElement.lang = locale;
+      for (const element of document.querySelectorAll("[data-message]")) {
+        element.textContent = message(element.dataset.message);
+      }
+      for (const [binding, attribute] of [
+        ["description", "content"],
+        ["alt", "alt"],
+        ["label", "aria-label"],
+      ]) {
+        for (const element of document.querySelectorAll("[data-" + binding + "]")) {
+          element.setAttribute(attribute, message(element.dataset[binding]));
+        }
+      }
+
+      const languageLinks = document.querySelectorAll("header nav a[hreflang]");
+      for (const link of languageLinks) {
+        if (link.hreflang === locale) link.setAttribute("aria-current", "page");
+      }
+      function updateLanguageLinks() {
+        for (const link of languageLinks) {
+          const url = new URL(location.href);
+          url.searchParams.set("locale", link.hreflang);
+          link.href = url.href;
+        }
+      }
+      updateLanguageLinks();
+      window.addEventListener("hashchange", updateLanguageLinks);
+
+      const sailings = new Map([
+        ["0", { at: "2027-03-28T15:30:00Z", left: 8 }],
+        ["1", { at: "2027-03-28T22:30:00Z", left: 1 }],
+      ]);
+      const trip = document.querySelector("#trip");
+      const when = document.querySelector("#when");
+      const price = document.querySelector("#price");
+      const availability = document.querySelector("#availability");
+
+      function showSailing() {
+        const sailing = sailings.get(trip.value);
+        const instant = Date.parse(sailing?.at);
+        if (!Number.isFinite(instant) || !Number.isInteger(sailing?.left) || sailing.left < 0) {
+          when.removeAttribute("datetime");
+          when.textContent = "";
+          price.textContent = "";
+          availability.textContent = message("timetable.error");
+          return;
+        }
+        when.dateTime = sailing.at;
+        when.textContent = timeFormat.format(instant);
+        price.textContent = fareFormat.format(fare);
+        availability.textContent = message("timetable.availability", sailing.left);
+      }
+
+      trip.addEventListener("change", showSailing);
+      window.addEventListener("pageshow", showSailing);
+      showSailing();
+    </script>
   </body>
 </html>

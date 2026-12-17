@@ -23,7 +23,10 @@
   "context": "Northwake is a fictional passenger ferry. Follow the localization brief in README.md, including dynamic messages and errors. Keep the sailing facts and restrictions. Readers book and check crossings in the US, Sweden and Japan. The passenger crossing runs from Harbor Point to Gull Island and takes 45 minutes. Cars must stay on shore. Bring a ticket and photo ID to Pier 4. The gate closes 15 minutes before departure. Tickets may be moved to another sailing up to 24 hours before departure and are nonrefundable. Preserve route and seat IDs. The UI shows fixed local-market fares and uses the reader's locale and market time zone for formatting. This is passenger travel copy. For Swedish, use the standard words färja and passagerarfärja, including regular Swedish compounds and inflections. Use fotolegitimation as an uncountable noun or say legitimation med foto. Translate sailing as a specific scheduled departure (avgång in Swedish and 便 in Japanese). Use natural, concise fare and timetable labels. The car stays at the departure port because this ferry carries passengers only. In the headline, the slow way means the pleasure of a leisurely ferry ride.",
   "protectedTerms": [
     "globalization-site",
-    "Northwake"
+    "Northwake",
+    "English",
+    "Svenska",
+    "日本語"
   ],
   "world": {
     "formatter": "Intl.NumberFormat and Intl.DateTimeFormat with the reader's locale",

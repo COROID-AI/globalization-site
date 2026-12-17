@@ -9,6 +9,7 @@ import { embedCatalogues } from "./scripts/embed-catalogues.mjs";
 const read = (path) => readFile(new URL(path, import.meta.url), "utf8");
 const config = JSON.parse(await read("./.coroid/i18n.json"));
 const locales = [config.sourceLocale, ...config.targetLocales];
+const autonyms = ["English", "Svenska", "日本語"];
 const catalogues = Object.fromEntries(await Promise.all(locales.map(async (locale) => [
   locale,
   JSON.parse(await read("./locales/" + locale + ".json")),
@@ -23,7 +24,7 @@ const placeholders = (message) => [...message.matchAll(/\{\{\s*(\w+)\s*\}\}/g)]
 test("catalogues contain all page, metadata, accessibility and status messages", () => {
   assert.deepEqual(locales, ["en-US", "sv-SE", "ja-JP"]);
   assert.equal(config.catalogs[0].format, "i18next-json");
-  assert.deepEqual(config.protectedTerms, ["globalization-site", "Northwake"]);
+  assert.deepEqual(config.protectedTerms, ["globalization-site", "Northwake", ...autonyms]);
   for (const locale of locales) {
     const catalogue = catalogues[locale];
     const forms = new Intl.PluralRules(locale).resolvedOptions().pluralCategories;
@@ -32,7 +33,7 @@ test("catalogues contain all page, metadata, accessibility and status messages",
     assert.deepEqual(Object.keys(catalogue).sort(), expected.sort(), locale);
     assert.deepEqual(
       ["en-US", "sv-SE", "ja-JP"].map((id) => catalogue["language." + id]),
-      ["English", "Svenska", "日本語"],
+      autonyms,
     );
     for (const key of expected) {
       assert.ok(catalogue[key].trim(), locale + " " + key);
